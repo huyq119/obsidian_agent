@@ -80,6 +80,7 @@ obsidian-agent doctor --network
 obsidian-agent memory add "User prefers concise answers."
 obsidian-agent memory list
 obsidian-agent memory search "concise answers"
+obsidian-agent memory search "concise answers" --limit 5
 ```
 
 问答时通过 `--use-memory` 显式启用：
@@ -297,6 +298,7 @@ obsidian-agent memory add "User prefers concise answers."
 ```bash
 obsidian-agent memory list
 obsidian-agent memory search "concise answers"
+obsidian-agent memory search "concise answers" --limit 5
 ```
 
 问答时启用记忆：
