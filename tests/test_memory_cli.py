@@ -22,6 +22,26 @@ def test_memory_cli_add_list_and_search(tmp_path):
     assert "User prefers concise answers." in search_result.stdout
 
 
+def test_memory_cli_search_limit_caps_results(tmp_path):
+    data_dir = tmp_path / ".obsidian-agent"
+    memories = [
+        "agent project prefers concise answers",
+        "agent project uses local memory",
+        "agent project keeps vault data private",
+    ]
+    for memory in memories:
+        assert runner.invoke(app, ["memory", "add", memory, "--data-dir", str(data_dir)]).exit_code == 0
+
+    result = runner.invoke(app, ["memory", "search", "agent project", "--limit", "2", "--data-dir", str(data_dir)])
+    output_lines = [line for line in result.stdout.splitlines() if "score=" in line]
+
+    assert result.exit_code == 0
+    assert len(output_lines) == 2
+    assert "agent project keeps vault data private" in result.stdout
+    assert "agent project uses local memory" in result.stdout
+    assert "agent project prefers concise answers" not in result.stdout
+
+
 def test_memory_cli_delete_requires_confirmation(tmp_path):
     data_dir = tmp_path / ".obsidian-agent"
     assert runner.invoke(app, ["memory", "add", "Delete me.", "--data-dir", str(data_dir)]).exit_code == 0

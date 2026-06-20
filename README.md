@@ -118,6 +118,7 @@ List and search memories:
 ```bash
 obsidian-agent memory list
 obsidian-agent memory search "concise answers"
+obsidian-agent memory search "concise answers" --limit 5
 ```
 
 Delete a memory:
